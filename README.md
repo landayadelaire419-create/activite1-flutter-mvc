@@ -83,3 +83,20 @@ Autres appareils : `flutter run -d windows`, ou `flutter run` avec un émulateur
 ## Images
 
 Les images sont dans `assets/images/` et déclarées dans `pubspec.yaml`.
+
+## Schéma des échanges entre les couches
+
+```mermaid
+flowchart LR
+    V["VUE<br/>HomePage, GrilleEmissions,<br/>CarteEmission, DetailPage"]
+    C["CONTRÔLEUR<br/>EmissionController"]
+    M["MODÈLE<br/>Emission, Diffusion"]
+
+    V -- "1. action utilisateur (onTap)" --> C
+    C -- "2. demande les données" --> M
+    M -- "3. retourne émissions et diffusions" --> C
+    C -- "4. fournit les données" --> V
+```
+
+`main.dart` crée le contrôleur, charge les émissions et le passe à la vue.
+La navigation reste dans la vue (`Navigator.push`).
